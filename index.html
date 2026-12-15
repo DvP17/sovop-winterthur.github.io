@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="de-CH" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SovOp Winterthur – Cluster für Digitale Souveränität &amp; Open Source</title>
+  <meta name="description" content="SovOp Winterthur bringt am 12. März 2027 Verwaltung, Forschung, Wirtschaft und Open-Source-Community zusammen: ein Tag zu digitaler Souveränität, offenen Standards und konkreter Umsetzung.">
+  <meta name="theme-color" content="#ffffff">
+
+  <!--
+    Hinweise für die Anpassung:
+    - Termin, Ort, Kontaktdaten und Anmeldeprozess sind Platzhalter.
+    - Das Anmeldeformular ist eine Frontend-Demo ohne Backend (siehe Skript am Seitenende).
+    - Bootstrap 5.3 wird per CDN geladen; für Offline-Betrieb die Dateien lokal einbinden.
+  -->
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dd247f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --sov-paper: #f7f8fa;
+      --sov-surface: #ffffff;
+      --sov-magenta: #dd247f;
+      --sov-magenta-ink: #c91870;
+      --sov-cyan-ink: #006a9c;
+      --sov-ink: #0b1a2e;
+      --sov-muted: #55637a;
+      --sov-line: rgba(11, 26, 46, 0.12);
+      --sov-line-strong: rgba(11, 26, 46, 0.26);
+
+      --bs-border-radius: 0;
+      --bs-border-radius-sm: 0;
+      --bs-border-radius-lg: 0;
+      --bs-border-radius-xl: 0;
+      --bs-border-radius-xxl: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+      color-scheme: light;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card-soft { transition: none; }
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--sov-ink);
+      background-color: var(--sov-paper);
+      -webkit-font-smoothing: antialiased;
+      --bs-body-color: var(--sov-ink);
+      --bs-body-bg: var(--sov-paper);
+      --bs-secondary-color: var(--sov-muted);
+      --bs-emphasis-color: var(--sov-ink);
+      --bs-border-color: var(--sov-line);
+      --bs-link-color: var(--sov-cyan-ink);
+      --bs-link-hover-color: var(--sov-ink);
+      --bs-form-invalid-color: #c6284a;
+      --bs-form-valid-color: #0f7a5c;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    ::selection {
+      background: rgba(232, 48, 138, 0.25);
+      color: var(--sov-ink);
+    }
+
+    a {
+      color: var(--sov-cyan-ink);
+    }
+
+    a:hover {
+      color: var(--sov-ink);
+    }
+
+    /* ---------- Navigation ---------- */
+    #mainNav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sov-line);
+    }
+
+    #mainNav .navbar-brand {
+      color: var(--sov-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0;
+      display: inline-grid;
+      place-items: center;
+      background: var(--sov-magenta);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(232, 48, 138, 0.28);
+    }
+
+    #mainNav .navbar-toggler {
+      border-color: var(--sov-line-strong);
+      padding: 0.4rem 0.55rem;
+      border-radius: 0;
+    }
+
+    #mainNav .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.2rem rgba(0, 160, 226, 0.25);
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(11,26,46,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    #mainNav .nav-link {
+      color: var(--sov-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 0;
+    }
+
+    #mainNav .nav-link:hover,
+    #mainNav .nav-link:focus {
+      color: var(--sov-ink);
+    }
+
+    #mainNav .nav-link.active {
+      color: var(--sov-ink);
+      background: rgba(11, 26, 46, 0.04);
+      box-shadow: inset 0 -2px 0 var(--sov-magenta);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      border-radius: 0;
+      font-weight: 600;
+    }
+
+    .btn-accent {
+      --bs-btn-color: #ffffff;
+      --bs-btn-bg: var(--sov-magenta);
+      --bs-btn-border-color: var(--sov-magenta);
+      --bs-btn-hover-color: #ffffff;
+      --bs-btn-hover-bg: var(--sov-ink);
+      --bs-btn-hover-border-color: var(--sov-ink);
+      --bs-btn-active-color: #ffffff;
+      --bs-btn-active-bg: #06111f;
+      --bs-btn-active-border-color: #06111f;
+      --bs-btn-disabled-color: rgba(255, 255, 255, 0.85);
+      --bs-btn-disabled-bg: rgba(221, 36, 127, 0.5);
+      --bs-btn-disabled-border-color: transparent;
+      --bs-btn-focus-shadow-rgb: 232, 48, 138;
+      border-radius: 0;
+      padding: 0.6rem 1.15rem;
+    }
+
+    .btn-outline-ink {
+      --bs-btn-color: var(--sov-ink);
+      --bs-btn-border-color: var(--sov-line-strong);
+      --bs-btn-hover-color: #ffffff;
+      --bs-btn-hover-bg: var(--sov-ink);
+      --bs-btn-hover-border-color: var(--sov-ink);
+      --bs-btn-active-color: #ffffff;
+      --bs-btn-active-bg: #06111f;
+      --bs-btn-active-border-color: #06111f;
+      --bs-btn-focus-shadow-rgb: 11, 26, 46;
+      border-radius: 0;
+      font-weight: 600;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 8.5rem 0 5rem;
+      color: var(--sov-ink);
+      background:
+        radial-gradient(900px 520px at 85% 8%, rgba(232, 48, 138, 0.1), transparent 62%),
+        radial-gradient(760px 520px at 5% 95%, rgba(0, 160, 226, 0.12), transparent 65%),
+        linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(11, 26, 46, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 26, 46, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sov-cyan-ink);
+    }
+
+    .hero .eyebrow {
+      color: var(--sov-cyan-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hero .eyebrow::before {
+      content: "";
+      width: 1.5rem;
+      height: 2px;
+      background: var(--sov-cyan-ink);
+      border-radius: 0;
+    }
+
+    .hero-mark {
+      display: block;
+      font-size: clamp(3.5rem, 9vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--sov-ink);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.32;
+      color: #2b3a50;
+      letter-spacing: -0.015em;
+      max-width: 30ch;
+    }
+
+    .hero-city {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sov-magenta-ink);
+    }
+
+    .hero-lead {
+      max-width: 36rem;
+      color: var(--sov-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.6rem;
+      color: #3b4a61;
+      font-size: 0.92rem;
+    }
+
+    .hero-meta i {
+      color: var(--sov-cyan-ink);
+      margin-right: 0.4rem;
+    }
+
+    .hero-card {
+      background: var(--sov-surface);
+      border: 1px solid var(--sov-line);
+      border-radius: 0;
+      padding: 1.75rem;
+      box-shadow: 0 24px 60px rgba(11, 26, 46, 0.08);
+    }
+
+    .hero-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--sov-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card-title::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 0;
+      background: var(--sov-magenta);
+    }
+
+    .hero-card .fact {
+      display: flex;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(11, 26, 46, 0.08);
+    }
+
+    .hero-card .fact:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .fact-icon {
+      flex: 0 0 auto;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 160, 226, 0.1);
+      color: var(--sov-cyan-ink);
+      font-size: 1rem;
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7688;
+    }
+
+    .fact-value {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--sov-ink);
+    }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 5rem 0; }
+    .section-sm { padding: 3.25rem 0; }
+    .bg-sand {
+      background:
+        radial-gradient(760px 420px at 92% 0%, rgba(232, 48, 138, 0.06), transparent 62%),
+        radial-gradient(620px 420px at 0% 100%, rgba(0, 160, 226, 0.08), transparent 65%),
+        #eef4f9;
+      border-top: 1px solid var(--sov-line);
+      border-bottom: 1px solid var(--sov-line);
+    }
+    .section-head { max-width: 46rem; }
+
+    .section-head p {
+      color: var(--sov-muted);
+      font-size: 1.03rem;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .card-soft {
+      height: 100%;
+      border: 1px solid var(--sov-line);
+      border-radius: 0;
+      background: var(--sov-surface);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card-soft:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 160, 226, 0.55);
+      box-shadow: 0 16px 40px rgba(11, 26, 46, 0.08);
+    }
+
+    .icon-tile {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 160, 226, 0.1);
+      color: var(--sov-cyan-ink);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ---------- Anmeldung ---------- */
+    .form-card {
+      background: var(--sov-surface);
+      border: 1px solid var(--sov-line);
+      border-radius: 0;
+      box-shadow: 0 20px 50px rgba(11, 26, 46, 0.07);
+      padding: 2rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--sov-ink);
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 0;
+      border: 1px solid #8796aa;
+      background-color: #ffffff;
+      color: var(--sov-ink);
+      padding: 0.6rem 0.8rem;
+    }
+
+    .form-control::placeholder {
+      color: #6b7688;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--sov-cyan-ink);
+      background-color: #ffffff;
+      color: var(--sov-ink);
+      box-shadow: 0 0 0 0.2rem rgba(0, 160, 226, 0.18);
+    }
+
+    .form-check-input {
+      border-radius: 0;
+      background-color: #ffffff;
+      border-color: #8796aa;
+    }
+
+    .form-check-input[type="checkbox"] {
+      border-radius: 0;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--sov-magenta);
+      border-color: var(--sov-magenta);
+    }
+
+    .form-check-input:focus {
+      border-color: var(--sov-cyan-ink);
+      box-shadow: 0 0 0 0.2rem rgba(0, 160, 226, 0.18);
+    }
+
+    #formSuccess {
+      background: #eaf7fd;
+      border: 1px solid rgba(0, 160, 226, 0.45);
+      color: #0b3a52;
+      border-radius: 0;
+    }
+
+    #formSuccess strong {
+      color: var(--sov-ink);
+    }
+
+    /* ---------- FAQ ---------- */
+    .accordion-item {
+      background: var(--sov-surface);
+      border: 1px solid var(--sov-line);
+      border-radius: 0 !important;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .accordion-button {
+      font-weight: 600;
+      color: var(--sov-ink);
+      padding: 1.1rem 1.25rem;
+      background: var(--sov-surface);
+      border-radius: 0 !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: #f0f7fb;
+      color: var(--sov-ink);
+      box-shadow: inset 0 -1px 0 var(--sov-line);
+    }
+
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(0, 160, 226, 0.18);
+      border-color: transparent;
+    }
+
+    .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230b1a2e'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+    }
+
+    .accordion-body {
+      color: var(--sov-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: #eef2f7;
+      color: var(--sov-muted);
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid var(--sov-line);
+    }
+
+    .site-footer .navbar-brand {
+      color: var(--sov-ink);
+    }
+
+    .site-footer h2,
+    .site-footer h3 {
+      color: #5b687d;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .site-footer a {
+      color: #3b4a61;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover { color: var(--sov-magenta); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--sov-line);
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -60%" data-bs-smooth-scroll="true" tabindex="0">
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top py-2" id="mainNav" aria-label="Hauptnavigation">
+    <div class="container">
+      <a class="navbar-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        SovOp Winterthur
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+              aria-controls="navContent" aria-expanded="false" aria-label="Navigation umschalten">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#ueber">Über</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <a class="btn btn-accent btn-sm px-3" href="#anmeldung">Anmelden</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-3">21. Januar 2027 · Boilerroom, Winterthur hr </p>
+
+
+          <h1 class="hero-title mb-0">
+            <span class="hero-mark">SovOp</span>
+            <span class="hero-city">Winterthur</span>
+            <span class="hero-sub d-block mt-3">
+              Cluster für Digitale Souveränität<br class="d-none d-lg-block">
+              &amp; Open Source zu Winterthur
+            </span>
+          </h1>
+
+          <p class="hero-lead mt-4">
+            Digitale Souveränität ist kein Produkt, sondern eine Praxis. <br>
+            SovOp Winterthur bringt Menschen aus Forschung, Wirtschaft, Verwaltung und der
+            Open-Source-Community einmal im Quartal zusammen. Mit unseren Vernetzungsaktivitäten
+            wollen wir das souveräne IT-Ökosystem in Winterthur stärken und weiterentwickeln.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-accent btn-lg" href="#anmeldung">
+              Kostenlos anmelden <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-outline-ink btn-lg" href="#ueber">Mehr über SovOp Winterthur</a>
+          </div>
+
+          <div class="hero-meta mt-4 pt-2">
+            <span><i class="bi bi-calendar3" aria-hidden="true"></i>Donnerstag, 21. Januar 2027</span>
+            <span><i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <a href="https://www.openstreetmap.org/node/4095400149#map=19/47.498251/8.721027">Boilerroom, 8400 Winterthur</a></span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <aside class="hero-card" aria-labelledby="factsTitle">
+            <h2 class="hero-card-title" id="factsTitle">Auf einen Blick</h2>
+            <div class="fact">
+              <span class="fact-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">Datum</span>
+                <span class="fact-value">Donnerstag, 21. Januar 2027</span>
+              </span>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">Zeit</span>
+                <span class="fact-value">17:30 – 20:00 Uhr</span>
+              </span>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">Ort</span>
+                <span class="fact-value">
+                  <a href="https://www.openstreetmap.org/node/4095400149#map=19/47.498251/8.721027">Boilerroom, 8400 Winterthur</a></span>
+              </span>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><i class="bi bi-translate" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">Sprache</span>
+                <span class="fact-value">Deutsch & Englisch</span>
+              </span>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">Teilnahme</span>
+                <span class="fact-value">Kostenlos</span>
+              </span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Über -->
+    <section class="section" id="ueber">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="eyebrow mb-3">Über SovOp Winterthur</p>
+            <h2 class="display-6 mb-3">Souveränität beginnt dort, wo Abhängigkeiten sichtbar werden.</h2>
+            <p class="text-muted mb-4">
+            Der erste Schritt zu mehr Selbstbestimmung führt über den Weg der Selbsterkenntnis.
+            Wir wollen gemeinsam über das Thema digitale Souveränität und Open Source sprechen und diskutieren. Welche Entwicklungen gibt es?
+            Was tut sich in Winterthur?
+            </p>
+            <a class="btn btn-outline-ink" href="#anmeldung">Dabei sein</a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-4">
+              <div class="col-sm-6">
+                <article class="card-soft p-4">
+                  <div class="icon-tile"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                  <h3 class="h5">Souveränität konkret</h3>
+                  <p class="text-muted small mb-0">
+                    Was bedeutet digitale Abhängigkeit für Städte, Kantone, Bildungseinrichtungen und Unternehmen?
+                  </p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="card-soft p-4">
+                  <div class="icon-tile"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
+                  <h3 class="h5">Open Source in der Praxis</h3>
+                  <p class="text-muted small mb-0">
+                    Beschaffung, Betrieb und Governance: Welche Beispiele aus Verwaltung, Bildung und
+                    Industrie lassen sich übertragen?
+                  </p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="card-soft p-4">
+                  <div class="icon-tile"><i class="bi bi-buildings" aria-hidden="true"></i></div>
+                  <h3 class="h5">Winterthur im Fokus</h3>
+                  <p class="text-muted small mb-0">
+                    Wie können wir in der Region Winterthur einen lokalen Cluster für souveräne digitale Infrastruktur & Open Source gemeinsam
+                    gestalten und Kompetenzen bündeln?
+                  </p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="card-soft p-4">
+                  <div class="icon-tile"><i class="bi bi-people" aria-hidden="true"></i></div>
+                  <h3 class="h5">Netzwerk statt Silo</h3>
+                  <p class="text-muted small mb-0">
+                    Begegnungen zwischen Behörden, Hochschulen, KMU und Open-Source-Mitwirkenden –
+                    mit Zeit für detaillierte Gespräche.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anmeldung -->
+    <section class="section bg-sand" id="anmeldung">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 col-xl-8">
+            <p class="eyebrow mb-3">Anmeldung</p>
+            <h2 class="display-6 mb-3">Komm' vorbei, vernetze dich.</h2>
+            <p class="text-muted mb-4">
+              Die Teilnahme ist kostenlos. Mit der Anmeldung hilfst du
+              uns, die Veranstaltung für alle besser planen zu können.
+            </p>
+
+            <div id="formSuccess" class="alert alert-success d-none" role="status" tabindex="-1">
+              <strong>Danke für deine Anmeldung!</strong> Wir haben deine Angaben erfasst.
+              <span class="d-block small mt-1">Demo-Hinweis: Diese Seite hat kein Backend – es wurden keine Daten übermittelt.</span>
+            </div>
+
+            <form id="anmeldeForm" class="form-card" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="firstName" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="firstName" name="firstName" autocomplete="given-name" required>
+                  <div class="invalid-feedback">Bitte gib deinen Vornamen ein.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="lastName" class="form-label">Nachname <span class="text-muted fw-normal">(optional)</span></label>
+                  <input type="text" class="form-control" id="lastName" name="lastName" autocomplete="family-name" required>
+                  <div class="invalid-feedback">Bitte gib deinen Nachnamen ein.</div>
+                </div>
+
+                <div class="col-12">
+                  <label for="email" class="form-label">E-Mail</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="name@organisation.ch" required>
+                  <div class="invalid-feedback">Bitte gib eine gültige E-Mail-Adresse ein.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="organization" class="form-label">Organisation <span class="text-muted fw-normal">(optional)</span></label>
+                  <input type="text" class="form-control" id="organization" name="organization" autocomplete="organization">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="role" class="form-label">Ich komme aus …</label>
+                  <select class="form-select" id="role" name="role" required>
+                    <option value="" selected disabled>Bitte wählen</option>
+                    <option>Verwaltung / Public Sector</option>
+                    <option>Hochschule / Forschung</option>
+                    <option>Unternehmen / KMU</option>
+                    <option>Open-Source-Community</option>
+                    <option>Studium / Ausbildung</option>
+                    <option>Anderes</option>
+                  </select>
+                  <div class="invalid-feedback">Bitte wähle einen Bereich aus.</div>
+                </div>
+
+                <div class="col-12">
+                  <label for="notes" class="form-label">Anmerkungen <span class="text-muted fw-normal">(optional)</span></label>
+                  <textarea class="form-control" id="notes" name="notes" rows="3"
+                            placeholder="z. B. Barrierefreiheit, Ernährung, Workshop-Wunsch"></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                    <label class="form-check-label small" for="consent">
+                      Ich bin damit einverstanden, dass meine Angaben zur Organisation der Veranstaltung
+                      verwendet werden. Es erfolgt keine Weitergabe an Dritte.
+                    </label>
+                    <div class="invalid-feedback">Bitte bestätige die Einwilligung.</div>
+                  </div>
+                </div>
+
+                <div class="col-12 d-grid d-sm-block">
+                  <button type="submit" class="btn btn-accent btn-lg">
+                    Kostenlos anmelden <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <p class="small text-muted mt-3 mb-0">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+              Fragen? <a href="mailto:hallo@sovop.ch">hallo@sovop.ch</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="section-head mb-4">
+              <p class="eyebrow mb-3">FAQ</p>
+              <h2 class="display-6 mb-3">Gut zu wissen.</h2>
+              <p>Die häufigsten Fragen – kurz beantwortet.</p>
+            </div>
+
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading1">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"
+                          aria-expanded="true" aria-controls="faq1">
+                    An wen richtet sich SovOp Winterthur?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    An alle Interessierten. So zum Beispiel Personen aus Verwaltung und Politik, IT-Verantwortliche,
+                    Forschende, Unternehmen, Studierende und alle, die Open Source gerne nutzen oder
+                    nutzen möchten.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"
+                          aria-expanded="false" aria-controls="faq3">
+                    In welcher Sprache findet die Veranstaltung statt?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Je nachdem welche Personen anwesend sind. Grundsätzlich aber auf Deutsch.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading4">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4"
+                          aria-expanded="false" aria-controls="faq4">
+                    Kann man auch online teilnehmen?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Zur Zeit ist noch keine Online-Teilnahme möglich.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading5">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5"
+                          aria-expanded="false" aria-controls="faq5">
+                    Ist der Veranstaltungsort barrierefrei?
+                  </button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Ja, der Technopark Winterthur ist rollstuhlgängig. Bitte gib besondere Bedürfnisse –
+                    etwa Assistenz, Höranlage oder Ernährung – direkt im Anmeldeformular an, damit wir
+                    planen können.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading6">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6"
+                          aria-expanded="false" aria-controls="faq6">
+                    Kann ich einen Beitrag einreichen?
+                  </button>
+                </h3>
+                <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Ja. Falls du eine Idee hast, was du präsentieren oder diskutieren möchtest, schreib uns eine kurze
+                    Idee, deinen Hintergrund und das gewünschte Format an
+                    <a href="mailto:hallo@sovop.ch">hallo@sovop.ch</a>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"
+                          aria-expanded="false" aria-controls="faq2">
+                    Brauche ich Programmierkenntnisse?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Nein.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            SovOp Winterthur
+          </a>
+          <p class="small mt-3 mb-0" style="max-width: 24rem;">
+            Cluster für Digitale Souveränität &amp; Open Source.
+            Ein Nachmittag für offene Systeme, klare Abhängigkeiten und gemeinsame Lösungen.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h2>Seite</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a href="#ueber">Über SovOp Winterthur</a></li>
+            <li class="mb-2"><a href="#anmeldung">Anmeldung</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h2>Kontakt</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a href="mailto:hallo@sovop.ch">hallo@sovop.ch</a></li>
+            <li class="mb-2">Technoparkstrasse 2<br>8406 Winterthur</li>
+            <li><a href="#anmeldung">Kostenlos anmelden</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© 2027 SovOp Winterthur</span>
+        <span>Erstellt mit Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Anmeldeformular: Client-seitige Validierung + Demo-Bestätigung ohne Backend.
+    (() => {
+      const form = document.getElementById('anmeldeForm');
+      const success = document.getElementById('formSuccess');
+
+      if (!form) return;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          return;
+        }
+
+        success.classList.remove('d-none');
+        success.focus({ preventScroll: true });
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        form.reset();
+        form.classList.remove('was-validated');
+      });
+    })();
+
+    // Mobile Navigation nach Klick auf einen Link schliessen.
+    (() => {
+      const navContent = document.getElementById('navContent');
+      if (!navContent) return;
+
+      document.querySelectorAll('#mainNav .nav-link, #mainNav .btn').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (navContent.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(navContent).hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
