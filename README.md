@@ -1,1 +1,0 @@
-# sovop-winterthur.github.io
